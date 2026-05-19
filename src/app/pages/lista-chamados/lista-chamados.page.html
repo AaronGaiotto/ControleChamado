@@ -1,0 +1,115 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lista de Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/cadastro-chamado" id="btn-add-chamado">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="list-content">
+
+  <!-- Header da página -->
+  <div class="page-header-section">
+    <div class="header-info">
+      <h2>Chamados</h2>
+      <p>{{ chamados.length }} chamado(s) registrado(s)</p>
+    </div>
+    <div class="header-badge">
+      <ion-icon name="ticket-outline"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Lista vazia -->
+  <div class="empty-state animate-fade-in" *ngIf="chamados.length === 0">
+    <ion-icon name="ticket-outline"></ion-icon>
+    <h3>Nenhum chamado registrado</h3>
+    <p>Toque no + para abrir um chamado</p>
+    <ion-button routerLink="/cadastro-chamado" class="btn-primary" style="margin-top: 16px;">
+      <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+      Novo Chamado
+    </ion-button>
+  </div>
+
+  <!-- Cards de chamados -->
+  <div class="chamados-list animate-fade-in" *ngIf="chamados.length > 0">
+
+    <ion-card
+      *ngFor="let chamado of chamados"
+      class="chamado-card"
+      [class.prioridade-urgente]="chamado.prioridade === 'Urgente'"
+      (click)="verDetalhes(chamado.id)"
+    >
+      <ion-card-content>
+
+        <!-- Linha do título -->
+        <div class="chamado-top">
+          <div class="chamado-id">#{{ chamado.id }}</div>
+          <span [class]="'badge-status ' + getStatusClass(chamado.status)">
+            {{ chamado.status }}
+          </span>
+        </div>
+
+        <!-- Título do chamado -->
+        <h3 class="chamado-titulo">{{ chamado.titulo }}</h3>
+
+        <!-- Info do solicitante -->
+        <div class="chamado-meta">
+          <div class="meta-item">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>{{ chamado.solicitante }}</span>
+          </div>
+          <div class="meta-item" *ngIf="chamado.setor">
+            <ion-icon name="business-outline"></ion-icon>
+            <span>{{ chamado.setor }}</span>
+          </div>
+        </div>
+
+        <div class="divider" style="margin: 10px 0;"></div>
+
+        <!-- Rodapé do card -->
+        <div class="chamado-footer">
+          <span [class]="'badge-prioridade ' + getPrioridadeClass(chamado.prioridade)">
+            <ion-icon [name]="getPrioridadeIcon(chamado.prioridade)"></ion-icon>
+            {{ chamado.prioridade }}
+          </span>
+
+          <div class="chamado-tecnico">
+            <ion-icon name="person-circle-outline"></ion-icon>
+            <span>{{ chamado.tecnicoNome | slice:0:20 }}</span>
+          </div>
+        </div>
+
+        <!-- Botão excluir -->
+        <div class="chamado-actions" (click)="$event.stopPropagation()">
+          <ion-button
+            fill="clear"
+            size="small"
+            color="danger"
+            (click)="confirmarExclusao(chamado)"
+            [id]="'btn-excluir-chamado-' + chamado.id"
+          >
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+          <ion-button
+            fill="clear"
+            size="small"
+            color="primary"
+            (click)="verDetalhes(chamado.id)"
+          >
+            <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <div style="height: 24px;"></div>
+</ion-content>

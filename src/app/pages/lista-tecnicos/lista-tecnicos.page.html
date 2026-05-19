@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lista de Técnicos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/cadastro-tecnico" id="btn-add-tecnico">
+        <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="list-content">
+
+  <!-- Header da página -->
+  <div class="page-header-section">
+    <div class="header-info">
+      <h2>Técnicos</h2>
+      <p>{{ tecnicos.length }} técnico(s) cadastrado(s)</p>
+    </div>
+    <div class="header-badge">
+      <ion-icon name="people-outline"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Lista vazia -->
+  <div class="empty-state animate-fade-in" *ngIf="tecnicos.length === 0">
+    <ion-icon name="people-outline"></ion-icon>
+    <h3>Nenhum técnico cadastrado</h3>
+    <p>Toque no + para adicionar um técnico</p>
+    <ion-button routerLink="/cadastro-tecnico" class="btn-primary" style="margin-top: 16px;">
+      <ion-icon slot="start" name="person-add-outline"></ion-icon>
+      Cadastrar Técnico
+    </ion-button>
+  </div>
+
+  <!-- Cards de técnicos -->
+  <div class="tecnicos-list animate-fade-in" *ngIf="tecnicos.length > 0">
+
+    <ion-card *ngFor="let tecnico of tecnicos; let i = index" class="tecnico-card">
+      <ion-card-content>
+
+        <div class="tecnico-header">
+          <div class="tecnico-avatar" [style.background]="getAvatarColor(i)">
+            {{ tecnico.nome.charAt(0).toUpperCase() }}
+          </div>
+          <div class="tecnico-info">
+            <h3>{{ tecnico.nome }}</h3>
+            <span class="especialidade-badge">
+              <ion-icon name="build-outline"></ion-icon>
+              {{ tecnico.especialidade }}
+            </span>
+          </div>
+          <span
+            class="situacao-badge"
+            [class.ativo]="tecnico.situacao === 'Ativo'"
+            [class.inativo]="tecnico.situacao === 'Inativo'"
+          >
+            {{ tecnico.situacao }}
+          </span>
+        </div>
+
+        <div class="divider" style="margin: 12px 0;"></div>
+
+        <div class="tecnico-details">
+          <div class="detail-item">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>{{ tecnico.contato }}</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>Cadastrado em {{ tecnico.dataCadastro }}</span>
+          </div>
+        </div>
+
+        <!-- Botão excluir -->
+        <div class="tecnico-actions">
+          <ion-button
+            fill="outline"
+            color="danger"
+            size="small"
+            (click)="confirmarExclusao(tecnico)"
+            [id]="'btn-excluir-tecnico-' + tecnico.id"
+          >
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Excluir
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <div style="height: 24px;"></div>
+</ion-content>

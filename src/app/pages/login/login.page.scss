@@ -1,0 +1,313 @@
+// =============================================
+// LOGIN PAGE - SCSS
+// =============================================
+
+.login-content {
+  --background: #1E3A5F;
+}
+
+// Fundo com gradiente e elementos decorativos
+.login-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(160deg, #0f2440 0%, #1E3A5F 40%, #1a4a7a 70%, #2563EB 100%);
+  z-index: 0;
+  overflow: hidden;
+}
+
+// Círculos decorativos no fundo
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  animation: float 8s ease-in-out infinite;
+}
+
+.bg-circle-1 {
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  right: -80px;
+  animation-delay: 0s;
+}
+
+.bg-circle-2 {
+  width: 200px;
+  height: 200px;
+  bottom: 100px;
+  left: -60px;
+  animation-delay: 2s;
+}
+
+.bg-circle-3 {
+  width: 150px;
+  height: 150px;
+  bottom: -40px;
+  right: 40px;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+// Wrapper central
+.login-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 20px;
+}
+
+// Logo do sistema
+.login-logo {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .logo-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+    ion-icon {
+      font-size: 44px;
+      color: #ffffff;
+    }
+  }
+
+  .app-name {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+  }
+
+  .app-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Card de login
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+
+  .card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin: 0 0 6px;
+    text-align: center;
+  }
+
+  .card-subtitle {
+    font-size: 14px;
+    color: #6B7280;
+    margin: 0 0 28px;
+    text-align: center;
+  }
+}
+
+// Grupos de formulário
+.form-group {
+  margin-bottom: 20px;
+
+  .form-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+
+    ion-icon {
+      font-size: 15px;
+      color: #2563EB;
+    }
+  }
+
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+
+    &:focus-within {
+      border-color: #2563EB;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    &.input-error {
+      border-color: #EF4444;
+      background: #FFF5F5;
+
+      &:focus-within {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+      }
+    }
+
+    .input-icon {
+      font-size: 18px;
+      color: #9CA3AF;
+      margin-left: 14px;
+      flex-shrink: 0;
+    }
+
+    .input-icon-right {
+      font-size: 18px;
+      color: #9CA3AF;
+      margin-right: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #2563EB;
+      }
+    }
+
+    .custom-input {
+      flex: 1;
+      padding: 14px 12px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      color: #1F2937;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      width: 100%;
+
+      &::placeholder {
+        color: #9CA3AF;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .error-msg {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #EF4444;
+    margin: 6px 0 0;
+    font-weight: 500;
+
+    ion-icon {
+      font-size: 13px;
+    }
+  }
+}
+
+// Dica de acesso
+.login-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+
+  ion-icon {
+    font-size: 16px;
+    color: #2563EB;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-size: 12px;
+    color: #2563EB;
+    font-weight: 500;
+  }
+}
+
+// Botão de login
+.btn-login {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.55);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  }
+
+  &.btn-loading {
+    opacity: 0.8;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  ion-spinner {
+    width: 20px;
+    height: 20px;
+    --color: #ffffff;
+  }
+}
+
+// Rodapé
+.login-footer {
+  text-align: center;
+  margin-top: 28px;
+
+  p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin: 4px 0;
+  }
+}

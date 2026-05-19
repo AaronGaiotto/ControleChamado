@@ -1,0 +1,154 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro de Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+
+  <!-- Header da página -->
+  <div class="page-header-section">
+    <div class="page-header-icon">
+      <ion-icon name="person-add-outline"></ion-icon>
+    </div>
+    <div>
+      <h2>Novo Técnico</h2>
+      <p>Preencha os dados do técnico</p>
+    </div>
+  </div>
+
+  <!-- Formulário -->
+  <div class="form-container animate-fade-in">
+
+    <ion-card>
+      <ion-card-content>
+
+        <!-- Nome do Técnico -->
+        <div class="field-group">
+          <label class="field-label required">
+            <ion-icon name="person-outline"></ion-icon>
+            Nome Completo
+          </label>
+          <div class="field-input-wrap" [class.has-error]="erros.nome">
+            <ion-input
+              id="input-nome-tecnico"
+              [(ngModel)]="tecnico.nome"
+              placeholder="Nome completo do técnico"
+              type="text"
+              (ionInput)="limparErro('nome')"
+              autocomplete="name"
+            ></ion-input>
+          </div>
+          <p class="field-error" *ngIf="erros.nome">
+            <ion-icon name="alert-circle-outline"></ion-icon> Nome é obrigatório
+          </p>
+        </div>
+
+        <!-- Especialidade -->
+        <div class="field-group">
+          <label class="field-label required">
+            <ion-icon name="build-outline"></ion-icon>
+            Especialidade
+          </label>
+          <div class="field-input-wrap select-wrap" [class.has-error]="erros.especialidade">
+            <ion-select
+              id="select-especialidade"
+              [(ngModel)]="tecnico.especialidade"
+              placeholder="Selecione a especialidade"
+              interface="action-sheet"
+              cancelText="Cancelar"
+              (ionChange)="limparErro('especialidade')"
+            >
+              <ion-select-option value="Hardware">🖥️ Hardware</ion-select-option>
+              <ion-select-option value="Software">💻 Software</ion-select-option>
+              <ion-select-option value="Rede">🌐 Rede</ion-select-option>
+              <ion-select-option value="Impressora">🖨️ Impressora</ion-select-option>
+              <ion-select-option value="Sistema interno">⚙️ Sistema Interno</ion-select-option>
+              <ion-select-option value="Outros">🔧 Outros</ion-select-option>
+            </ion-select>
+          </div>
+          <p class="field-error" *ngIf="erros.especialidade">
+            <ion-icon name="alert-circle-outline"></ion-icon> Especialidade é obrigatória
+          </p>
+        </div>
+
+        <!-- Contato -->
+        <div class="field-group">
+          <label class="field-label required">
+            <ion-icon name="call-outline"></ion-icon>
+            Contato
+          </label>
+          <div class="field-input-wrap" [class.has-error]="erros.contato">
+            <ion-input
+              id="input-contato-tecnico"
+              [(ngModel)]="tecnico.contato"
+              placeholder="(00) 00000-0000"
+              type="tel"
+              (ionInput)="limparErro('contato')"
+            ></ion-input>
+          </div>
+          <p class="field-error" *ngIf="erros.contato">
+            <ion-icon name="alert-circle-outline"></ion-icon> Contato é obrigatório
+          </p>
+        </div>
+
+        <!-- Situação -->
+        <div class="field-group">
+          <label class="field-label">
+            <ion-icon name="toggle-outline"></ion-icon>
+            Situação
+          </label>
+          <div class="situacao-options">
+            <div
+              class="situacao-btn"
+              [class.active-ativo]="tecnico.situacao === 'Ativo'"
+              (click)="tecnico.situacao = 'Ativo'"
+            >
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              Ativo
+            </div>
+            <div
+              class="situacao-btn"
+              [class.active-inativo]="tecnico.situacao === 'Inativo'"
+              (click)="tecnico.situacao = 'Inativo'"
+            >
+              <ion-icon name="close-circle-outline"></ion-icon>
+              Inativo
+            </div>
+          </div>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botões de ação -->
+    <div class="action-buttons">
+      <ion-button
+        id="btn-salvar-tecnico"
+        expand="block"
+        class="btn-primary"
+        (click)="salvar()"
+      >
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Salvar Técnico
+      </ion-button>
+
+      <ion-button
+        id="btn-limpar-tecnico"
+        expand="block"
+        fill="outline"
+        color="medium"
+        (click)="limparFormulario()"
+      >
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Limpar Formulário
+      </ion-button>
+    </div>
+
+  </div>
+
+  <div style="height: 24px;"></div>
+</ion-content>

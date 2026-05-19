@@ -1,0 +1,167 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo dos Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="resumo-content">
+
+  <!-- Header da página -->
+  <div class="resumo-header">
+    <div class="header-icon">
+      <ion-icon name="analytics-outline"></ion-icon>
+    </div>
+    <div>
+      <h2>Dashboard</h2>
+      <p>Visão geral dos chamados</p>
+    </div>
+  </div>
+
+  <div class="resumo-container animate-fade-in">
+
+    <!-- Card: Total geral -->
+    <div class="total-card">
+      <div class="total-left">
+        <span class="total-label">Total de Chamados</span>
+        <span class="total-value">{{ totalChamados }}</span>
+      </div>
+      <div class="total-icon">
+        <ion-icon name="ticket-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Seção: Por Status -->
+    <div class="section-title-resume">
+      <ion-icon name="flag-outline"></ion-icon>
+      Por Status
+    </div>
+
+    <div class="stats-grid">
+
+      <!-- Aberto -->
+      <div class="stat-card-resume stat-blue">
+        <div class="stat-icon">
+          <ion-icon name="folder-open-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ porStatus['Aberto'] }}</span>
+          <span class="stat-name">Aberto</span>
+        </div>
+        <div class="stat-bar-wrap">
+          <div
+            class="stat-bar"
+            [style.width]="getPercentual(porStatus['Aberto']) + '%'"
+            style="background: #2563EB;"
+          ></div>
+        </div>
+        <span class="stat-percent">{{ getPercentual(porStatus['Aberto']) }}%</span>
+      </div>
+
+      <!-- Em Atendimento -->
+      <div class="stat-card-resume stat-amber">
+        <div class="stat-icon">
+          <ion-icon name="construct-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ porStatus['Em atendimento'] }}</span>
+          <span class="stat-name">Em atendimento</span>
+        </div>
+        <div class="stat-bar-wrap">
+          <div
+            class="stat-bar"
+            [style.width]="getPercentual(porStatus['Em atendimento']) + '%'"
+            style="background: #F59E0B;"
+          ></div>
+        </div>
+        <span class="stat-percent">{{ getPercentual(porStatus['Em atendimento']) }}%</span>
+      </div>
+
+      <!-- Concluído -->
+      <div class="stat-card-resume stat-green">
+        <div class="stat-icon">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ porStatus['Concluído'] }}</span>
+          <span class="stat-name">Concluído</span>
+        </div>
+        <div class="stat-bar-wrap">
+          <div
+            class="stat-bar"
+            [style.width]="getPercentual(porStatus['Concluído']) + '%'"
+            style="background: #10B981;"
+          ></div>
+        </div>
+        <span class="stat-percent">{{ getPercentual(porStatus['Concluído']) }}%</span>
+      </div>
+
+      <!-- Cancelado -->
+      <div class="stat-card-resume stat-red">
+        <div class="stat-icon">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{ porStatus['Cancelado'] }}</span>
+          <span class="stat-name">Cancelado</span>
+        </div>
+        <div class="stat-bar-wrap">
+          <div
+            class="stat-bar"
+            [style.width]="getPercentual(porStatus['Cancelado']) + '%'"
+            style="background: #EF4444;"
+          ></div>
+        </div>
+        <span class="stat-percent">{{ getPercentual(porStatus['Cancelado']) }}%</span>
+      </div>
+
+    </div>
+
+    <!-- Seção: Por Prioridade -->
+    <div class="section-title-resume">
+      <ion-icon name="speedometer-outline"></ion-icon>
+      Por Prioridade
+    </div>
+
+    <div class="prioridade-grid">
+
+      <div class="prioridade-card prioridade-baixa">
+        <ion-icon name="arrow-down-circle-outline"></ion-icon>
+        <span class="prioridade-valor">{{ porPrioridade['Baixa'] }}</span>
+        <span class="prioridade-nome">Baixa</span>
+      </div>
+
+      <div class="prioridade-card prioridade-media">
+        <ion-icon name="remove-circle-outline"></ion-icon>
+        <span class="prioridade-valor">{{ porPrioridade['Média'] }}</span>
+        <span class="prioridade-nome">Média</span>
+      </div>
+
+      <div class="prioridade-card prioridade-alta">
+        <ion-icon name="arrow-up-circle-outline"></ion-icon>
+        <span class="prioridade-valor">{{ porPrioridade['Alta'] }}</span>
+        <span class="prioridade-nome">Alta</span>
+      </div>
+
+      <div class="prioridade-card prioridade-urgente">
+        <ion-icon name="flame-outline"></ion-icon>
+        <span class="prioridade-valor">{{ porPrioridade['Urgente'] }}</span>
+        <span class="prioridade-nome">Urgente</span>
+      </div>
+
+    </div>
+
+    <!-- Ação rápida -->
+    <div class="quick-actions">
+      <ion-button expand="block" routerLink="/lista-chamados" fill="outline" color="primary">
+        <ion-icon slot="start" name="list-outline"></ion-icon>
+        Ver Todos os Chamados
+      </ion-button>
+    </div>
+
+  </div>
+
+  <div style="height: 24px;"></div>
+</ion-content>

@@ -1,0 +1,159 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>
+      <div class="header-title">
+        <ion-icon name="construct"></ion-icon>
+        TechSupport
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()" id="btn-sair-header">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+
+  <!-- Banner de boas-vindas -->
+  <div class="welcome-banner">
+    <div class="welcome-icon">
+      <ion-icon name="person-circle-outline"></ion-icon>
+    </div>
+    <div class="welcome-text">
+      <h2>Painel de Controle</h2>
+      <p>Sistema de Chamados Técnicos</p>
+    </div>
+    <div class="welcome-badge">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <span>Online</span>
+    </div>
+  </div>
+
+  <!-- Cards de estatísticas rápidas -->
+  <div class="stats-row">
+    <div class="stat-card" (click)="navegar('/lista-chamados')">
+      <ion-icon name="ticket-outline" color="primary"></ion-icon>
+      <span class="stat-value">{{ totalChamados }}</span>
+      <span class="stat-label">Chamados</span>
+    </div>
+    <div class="stat-card" (click)="navegar('/lista-tecnicos')">
+      <ion-icon name="people-outline" style="color: #10B981;"></ion-icon>
+      <span class="stat-value">{{ totalTecnicos }}</span>
+      <span class="stat-label">Técnicos</span>
+    </div>
+    <div class="stat-card" (click)="navegar('/resumo')">
+      <ion-icon name="analytics-outline" style="color: #F59E0B;"></ion-icon>
+      <span class="stat-value">{{ abertos }}</span>
+      <span class="stat-label">Abertos</span>
+    </div>
+  </div>
+
+  <!-- Seção: Chamados -->
+  <div class="section-title">
+    <ion-icon name="ticket-outline"></ion-icon>
+    Chamados
+  </div>
+
+  <div class="menu-grid">
+    <!-- Cadastrar Chamado -->
+    <div class="menu-card menu-card-blue" id="btn-cadastrar-chamado" (click)="navegar('/cadastro-chamado')">
+      <div class="menu-card-icon">
+        <ion-icon name="add-circle-outline"></ion-icon>
+      </div>
+      <div class="menu-card-info">
+        <h3>Cadastrar Chamado</h3>
+        <p>Novo chamado técnico</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+    </div>
+
+    <!-- Lista de Chamados -->
+    <div class="menu-card menu-card-indigo" id="btn-lista-chamados" (click)="navegar('/lista-chamados')">
+      <div class="menu-card-icon">
+        <ion-icon name="list-outline"></ion-icon>
+      </div>
+      <div class="menu-card-info">
+        <h3>Lista de Chamados</h3>
+        <p>Visualizar todos</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Seção: Técnicos -->
+  <div class="section-title">
+    <ion-icon name="people-outline"></ion-icon>
+    Técnicos
+  </div>
+
+  <div class="menu-grid">
+    <!-- Cadastro de Técnico -->
+    <div class="menu-card menu-card-teal" id="btn-cadastrar-tecnico" (click)="navegar('/cadastro-tecnico')">
+      <div class="menu-card-icon">
+        <ion-icon name="person-add-outline"></ion-icon>
+      </div>
+      <div class="menu-card-info">
+        <h3>Cadastrar Técnico</h3>
+        <p>Novo técnico</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+    </div>
+
+    <!-- Lista de Técnicos -->
+    <div class="menu-card menu-card-green" id="btn-lista-tecnicos" (click)="navegar('/lista-tecnicos')">
+      <div class="menu-card-icon">
+        <ion-icon name="people-circle-outline"></ion-icon>
+      </div>
+      <div class="menu-card-info">
+        <h3>Lista de Técnicos</h3>
+        <p>Ver técnicos</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Seção: Relatórios -->
+  <div class="section-title">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    Relatórios
+  </div>
+
+  <div class="menu-grid">
+    <!-- Resumo -->
+    <div class="menu-card menu-card-amber" id="btn-resumo" (click)="navegar('/resumo')">
+      <div class="menu-card-icon">
+        <ion-icon name="analytics-outline"></ion-icon>
+      </div>
+      <div class="menu-card-info">
+        <h3>Resumo</h3>
+        <p>Dashboard geral</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+    </div>
+
+    <!-- Sobre -->
+    <div class="menu-card menu-card-purple" id="btn-sobre" (click)="navegar('/sobre')">
+      <div class="menu-card-icon">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </div>
+      <div class="menu-card-info">
+        <h3>Sobre</h3>
+        <p>Informações do app</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Botão Sair -->
+  <div class="sair-section">
+    <button class="btn-sair" id="btn-sair" (click)="sair()">
+      <ion-icon name="log-out-outline"></ion-icon>
+      Sair do Sistema
+    </button>
+  </div>
+
+  <div style="height: 24px;"></div>
+
+</ion-content>

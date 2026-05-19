@@ -1,0 +1,109 @@
+<ion-content class="login-content" [fullscreen]="true">
+
+  <!-- Fundo com gradiente animado -->
+  <div class="login-background">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <!-- Conteúdo central -->
+  <div class="login-wrapper animate-fade-in">
+
+    <!-- Logo / Ícone do sistema -->
+    <div class="login-logo">
+      <div class="logo-icon">
+        <ion-icon name="construct"></ion-icon>
+      </div>
+      <h1 class="app-name">TechSupport</h1>
+      <p class="app-subtitle">Sistema de Controle de Chamados</p>
+    </div>
+
+    <!-- Card de login -->
+    <div class="login-card animate-fade-in-up">
+
+      <h2 class="card-title">Bem-vindo!</h2>
+      <p class="card-subtitle">Faça login para continuar</p>
+
+      <!-- Campo usuário -->
+      <div class="form-group">
+        <label class="form-label">
+          <ion-icon name="person-outline"></ion-icon>
+          Usuário
+        </label>
+        <div class="input-wrapper" [class.input-error]="erroUsuario">
+          <ion-icon name="person-circle-outline" class="input-icon"></ion-icon>
+          <input
+            id="input-usuario"
+            type="text"
+            class="custom-input"
+            placeholder="Digite seu usuário"
+            [(ngModel)]="usuario"
+            (ngModelChange)="erroUsuario = false"
+            autocomplete="username"
+          />
+        </div>
+        <p class="error-msg" *ngIf="erroUsuario">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          Usuário é obrigatório
+        </p>
+      </div>
+
+      <!-- Campo senha -->
+      <div class="form-group">
+        <label class="form-label">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          Senha
+        </label>
+        <div class="input-wrapper" [class.input-error]="erroSenha">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <input
+            id="input-senha"
+            [type]="mostrarSenha ? 'text' : 'password'"
+            class="custom-input"
+            placeholder="Digite sua senha"
+            [(ngModel)]="senha"
+            (ngModelChange)="erroSenha = false"
+            autocomplete="current-password"
+          />
+          <ion-icon
+            [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'"
+            class="input-icon-right"
+            (click)="toggleSenha()"
+          ></ion-icon>
+        </div>
+        <p class="error-msg" *ngIf="erroSenha">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          Senha é obrigatória
+        </p>
+      </div>
+
+      <!-- Dica de acesso -->
+      <div class="login-hint">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <span>Use qualquer usuário e senha para entrar</span>
+      </div>
+
+      <!-- Botão de login -->
+      <button
+        id="btn-login"
+        class="btn-login"
+        (click)="login()"
+        [class.btn-loading]="carregando"
+      >
+        <ion-icon name="log-in-outline" *ngIf="!carregando"></ion-icon>
+        <ion-spinner name="crescent" *ngIf="carregando"></ion-spinner>
+        <span>{{ carregando ? 'Entrando...' : 'Entrar no Sistema' }}</span>
+      </button>
+
+    </div>
+
+    <!-- Rodapé -->
+    <div class="login-footer">
+      <p>Controle de Chamados Técnicos &copy; 2025</p>
+      <p>Desenvolvido com Ionic + Angular</p>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,235 @@
+// =============================================
+// ATUALIZAR STATUS - SCSS
+// =============================================
+
+.form-content {
+  --background: #F3F4F6;
+}
+
+// Header da página
+.page-header-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  padding: 20px 20px 44px;
+  margin-bottom: -24px;
+
+  .page-header-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    ion-icon {
+      font-size: 26px;
+      color: #ffffff;
+    }
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 3px;
+  }
+
+  p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin: 0;
+  }
+}
+
+.form-container { padding: 0; }
+
+// Card de status atual
+.status-atual-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 14px;
+  margin: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B7280;
+  }
+}
+
+// Badges de status para esta tela
+.badge-status-lg {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+
+  &.aberto { background: rgba(37,99,235,0.12); color: #2563EB; }
+  &.em-atendimento { background: rgba(245,158,11,0.12); color: #D97706; }
+  &.concluido { background: rgba(16,185,129,0.12); color: #059669; }
+  &.cancelado { background: rgba(239,68,68,0.12); color: #DC2626; }
+}
+
+// Seção card
+.section-card {
+  background: #ffffff;
+  border-radius: 16px;
+  margin: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563EB;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #EFF6FF;
+
+    ion-icon { font-size: 18px; }
+  }
+}
+
+// Opções de status
+.status-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .status-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #E5E7EB;
+    background: #F9FAFB;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    > ion-icon {
+      font-size: 24px;
+      color: #9CA3AF;
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      flex: 1;
+
+      strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #374151;
+        margin-bottom: 2px;
+      }
+
+      span {
+        font-size: 12px;
+        color: #9CA3AF;
+      }
+    }
+
+    .check-icon {
+      font-size: 20px;
+      color: #E5E7EB;
+    }
+
+    // Estados selecionados por tipo
+    &.option-aberto.selected {
+      border-color: #2563EB;
+      background: rgba(37,99,235,0.06);
+      > ion-icon { color: #2563EB; }
+      .check-icon { color: #2563EB; }
+    }
+
+    &.option-em-atendimento.selected {
+      border-color: #F59E0B;
+      background: rgba(245,158,11,0.06);
+      > ion-icon { color: #F59E0B; }
+      .check-icon { color: #F59E0B; }
+    }
+
+    &.option-concluido.selected {
+      border-color: #10B981;
+      background: rgba(16,185,129,0.06);
+      > ion-icon { color: #10B981; }
+      .check-icon { color: #10B981; }
+    }
+
+    &.option-cancelado.selected {
+      border-color: #EF4444;
+      background: rgba(239,68,68,0.06);
+      > ion-icon { color: #EF4444; }
+      .check-icon { color: #EF4444; }
+    }
+  }
+}
+
+// Campo de observação
+.field-input-wrap {
+  &.textarea-wrap {
+    background: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.25s;
+
+    &:focus-within {
+      border-color: #2563EB;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    ion-textarea {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+    }
+  }
+}
+
+// Erro de seleção
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #EF4444;
+  margin: 8px 0 0;
+  font-weight: 500;
+
+  ion-icon { font-size: 13px; }
+}
+
+// Botões de ação
+.action-buttons {
+  padding: 4px 12px;
+
+  ion-button {
+    --border-radius: 12px;
+    height: 50px;
+
+    &.btn-primary {
+      --background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+      --color: #ffffff;
+      --box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+  }
+}

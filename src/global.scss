@@ -1,0 +1,364 @@
+/*
+ * =============================================================
+ * TEMA GLOBAL - CONTROLE DE CHAMADOS TÉCNICOS
+ * =============================================================
+ */
+
+/* Importação de fontes do Google */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* =============================================
+   VARIÁVEIS CSS GLOBAIS
+   ============================================= */
+:root {
+  /* Cores principais */
+  --azul-escuro: #1E3A5F;
+  --azul-medio: #2563EB;
+  --azul-claro: #3B82F6;
+  --fundo-claro: #F3F4F6;
+  --branco: #FFFFFF;
+
+  /* Cores auxiliares */
+  --verde-sucesso: #10B981;
+  --vermelho-erro: #EF4444;
+  --laranja-urgente: #F59E0B;
+  --azul-info: #3B82F6;
+  --roxo: #8B5CF6;
+
+  /* Tipografia */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.08);
+  --shadow-xl: 0 20px 40px rgba(0,0,0,0.2), 0 8px 16px rgba(0,0,0,0.1);
+
+  /* Bordas */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 50px;
+
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  --gradient-header: linear-gradient(135deg, #1E3A5F 0%, #1a4a7a 50%, #2563EB 100%);
+  --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+}
+
+/* =============================================
+   RESET E BASE
+   ============================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family) !important;
+  background-color: var(--fundo-claro);
+}
+
+ion-app {
+  font-family: var(--font-family) !important;
+}
+
+/* =============================================
+   HEADER PADRÃO CORPORATIVO
+   ============================================= */
+ion-header {
+  ion-toolbar {
+    --background: var(--gradient-header);
+    --color: #ffffff;
+    --border-width: 0;
+
+    ion-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    ion-back-button {
+      color: #ffffff;
+    }
+
+    ion-buttons ion-button {
+      color: #ffffff;
+    }
+  }
+}
+
+/* =============================================
+   CONTEÚDO PADRÃO
+   ============================================= */
+ion-content {
+  --background: #F3F4F6;
+}
+
+/* =============================================
+   CARDS GLOBAIS
+   ============================================= */
+ion-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-md) !important;
+  margin: 12px !important;
+  border: none !important;
+  background: var(--branco) !important;
+  overflow: hidden !important;
+}
+
+ion-card-header {
+  padding: 16px 20px 8px !important;
+}
+
+ion-card-content {
+  padding: 8px 20px 20px !important;
+}
+
+/* =============================================
+   INPUTS / FORM FIELDS
+   ============================================= */
+ion-item {
+  --border-radius: var(--radius-md);
+  --background: #ffffff;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+
+  &.item-has-focus {
+    --border-color: var(--azul-medio);
+  }
+}
+
+ion-label {
+  font-family: var(--font-family) !important;
+  font-weight: 500 !important;
+  color: #374151 !important;
+}
+
+ion-input, ion-select, ion-textarea, ion-datetime {
+  font-family: var(--font-family) !important;
+  color: #1F2937 !important;
+}
+
+/* =============================================
+   BOTÕES
+   ============================================= */
+ion-button {
+  --border-radius: var(--radius-md);
+  font-family: var(--font-family) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  height: 48px;
+
+  &[expand="block"] {
+    margin: 8px 0;
+  }
+}
+
+/* Botão primário */
+.btn-primary {
+  --background: var(--gradient-primary);
+  --background-activated: var(--azul-escuro);
+  --color: #ffffff;
+  --box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* Botão de perigo */
+.btn-danger {
+  --background: var(--vermelho-erro);
+  --color: #ffffff;
+}
+
+/* Botão de sucesso */
+.btn-success {
+  --background: var(--verde-sucesso);
+  --color: #ffffff;
+}
+
+/* =============================================
+   BADGES DE STATUS
+   ============================================= */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.aberto {
+    background: rgba(59, 130, 246, 0.15);
+    color: #2563EB;
+  }
+
+  &.em-atendimento {
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+  }
+
+  &.concluido {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+  }
+
+  &.cancelado {
+    background: rgba(239, 68, 68, 0.15);
+    color: #DC2626;
+  }
+}
+
+/* =============================================
+   BADGES DE PRIORIDADE
+   ============================================= */
+.badge-prioridade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.baixa {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+  }
+
+  &.media {
+    background: rgba(59, 130, 246, 0.15);
+    color: #2563EB;
+  }
+
+  &.alta {
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+  }
+
+  &.urgente {
+    background: rgba(239, 68, 68, 0.15);
+    color: #DC2626;
+    animation: pulse-urgente 2s infinite;
+  }
+}
+
+@keyframes pulse-urgente {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* =============================================
+   LISTA VAZIA
+   ============================================= */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 72px;
+    color: #CBD5E1;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #6B7280;
+    margin: 0 0 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #9CA3AF;
+    margin: 0;
+  }
+}
+
+/* =============================================
+   SEÇÃO HEADER DENTRO DO CONTENT
+   ============================================= */
+.page-header-section {
+  background: var(--gradient-header);
+  padding: 20px 20px 40px;
+  margin-bottom: -24px;
+
+  h2 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+/* =============================================
+   ANIMAÇÕES
+   ============================================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* =============================================
+   UTILITÁRIOS
+   ============================================= */
+.text-center { text-align: center; }
+.text-primary { color: var(--azul-medio); }
+.text-success { color: var(--verde-sucesso); }
+.text-danger { color: var(--vermelho-erro); }
+.text-warning { color: var(--laranja-urgente); }
+.text-muted { color: #6B7280; }
+
+.fw-bold { font-weight: 700; }
+.fw-semibold { font-weight: 600; }
+
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.p-0 { padding: 0; }
+
+/* Espaçador */
+.spacer { flex: 1; }
+
+/* Divisor */
+.divider {
+  height: 1px;
+  background: #E5E7EB;
+  margin: 12px 0;
+}

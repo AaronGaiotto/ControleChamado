@@ -1,0 +1,228 @@
+// =============================================
+// CADASTRO CHAMADO - SCSS
+// =============================================
+
+.form-content {
+  --background: #F3F4F6;
+}
+
+// Header da página
+.page-header-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  padding: 20px 20px 44px;
+  margin-bottom: -24px;
+
+  .page-header-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    ion-icon {
+      font-size: 26px;
+      color: #ffffff;
+    }
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 3px;
+  }
+
+  p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin: 0;
+  }
+}
+
+.form-container {
+  padding: 0;
+}
+
+// Cards de seção
+.section-card {
+  background: #ffffff;
+  border-radius: 16px;
+  margin: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563EB;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #EFF6FF;
+
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+}
+
+// Grupo de campo
+.field-group {
+  margin-bottom: 16px;
+
+  &:last-child { margin-bottom: 0; }
+
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+
+    &.required::after {
+      content: ' *';
+      color: #EF4444;
+    }
+  }
+
+  .field-input-wrap {
+    background: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    overflow: hidden;
+
+    &:focus-within {
+      border-color: #2563EB;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    &.has-error {
+      border-color: #EF4444;
+      background: #FFF5F5;
+    }
+
+    &.select-wrap ion-select {
+      padding: 14px 16px;
+      width: 100%;
+    }
+
+    &.textarea-wrap ion-textarea {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+    }
+
+    ion-input {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 14px;
+      --padding-bottom: 14px;
+      --font-size: 15px;
+    }
+  }
+
+  .field-error {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #EF4444;
+    margin: 6px 0 0;
+    font-weight: 500;
+
+    ion-icon { font-size: 13px; }
+  }
+
+  .field-hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #6B7280;
+    margin: 6px 0 0;
+
+    ion-icon { font-size: 13px; color: #2563EB; }
+    a { color: #2563EB; text-decoration: none; font-weight: 600; }
+  }
+}
+
+// Opções de prioridade
+.prioridade-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  .prioridade-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #E5E7EB;
+    background: #F9FAFB;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B7280;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    ion-icon {
+      font-size: 17px;
+    }
+
+    &.baixa.selected {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.1);
+      color: #059669;
+    }
+
+    &.media.selected {
+      border-color: #2563EB;
+      background: rgba(37, 99, 235, 0.1);
+      color: #2563EB;
+    }
+
+    &.alta.selected {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.1);
+      color: #D97706;
+    }
+
+    &.urgente.selected {
+      border-color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+      color: #DC2626;
+    }
+  }
+}
+
+// Botões de ação
+.action-buttons {
+  padding: 4px 12px;
+
+  ion-button {
+    margin-bottom: 10px;
+    --border-radius: 12px;
+    height: 50px;
+
+    &.btn-primary {
+      --background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+      --color: #ffffff;
+      --box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/detalhes-chamado/' + chamadoId" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content" *ngIf="chamado">
+
+  <!-- Header da página -->
+  <div class="page-header-section">
+    <div class="page-header-icon">
+      <ion-icon name="refresh-circle-outline"></ion-icon>
+    </div>
+    <div>
+      <h2>Atualizar Status</h2>
+      <p>#{{ chamado.id }} — {{ chamado.titulo | slice:0:30 }}...</p>
+    </div>
+  </div>
+
+  <div class="form-container animate-fade-in">
+
+    <!-- Status atual -->
+    <div class="status-atual-card">
+      <span class="label">Status atual:</span>
+      <span [class]="'badge-status-lg ' + getStatusClass(chamado.status)">
+        {{ chamado.status }}
+      </span>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header">
+        <ion-icon name="flag-outline"></ion-icon>
+        <span>Novo Status</span>
+      </div>
+
+      <!-- Opções de status -->
+      <div class="status-options">
+        <div
+          *ngFor="let s of statusDisponiveis"
+          class="status-option"
+          [class.selected]="novoStatus === s.valor"
+          [class]="'status-option option-' + s.classe"
+          (click)="selecionarStatus(s.valor)"
+          [id]="'btn-status-' + s.classe"
+        >
+          <ion-icon [name]="s.icone"></ion-icon>
+          <div class="status-text">
+            <strong>{{ s.valor }}</strong>
+            <span>{{ s.descricao }}</span>
+          </div>
+          <ion-icon
+            [name]="novoStatus === s.valor ? 'checkmark-circle' : 'ellipse-outline'"
+            class="check-icon"
+          ></ion-icon>
+        </div>
+      </div>
+
+      <p class="field-error" *ngIf="erroStatus">
+        <ion-icon name="alert-circle-outline"></ion-icon> Selecione um status
+      </p>
+
+    </div>
+
+    <!-- Observação -->
+    <div class="section-card">
+      <div class="section-header">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <span>Observação</span>
+      </div>
+
+      <div class="field-input-wrap textarea-wrap">
+        <ion-textarea
+          id="textarea-obs-status"
+          [(ngModel)]="observacao"
+          placeholder="Descreva o andamento, ação tomada ou motivo do status..."
+          rows="4"
+        ></ion-textarea>
+      </div>
+    </div>
+
+    <!-- Botão salvar -->
+    <div class="action-buttons">
+      <ion-button
+        id="btn-salvar-status"
+        expand="block"
+        class="btn-primary"
+        (click)="salvar()"
+      >
+        <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+        Salvar Atualização
+      </ion-button>
+    </div>
+
+  </div>
+
+  <div style="height: 24px;"></div>
+</ion-content>

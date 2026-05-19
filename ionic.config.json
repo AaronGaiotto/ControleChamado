@@ -1,0 +1,7 @@
+{
+  "name": "ControleChamados",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
